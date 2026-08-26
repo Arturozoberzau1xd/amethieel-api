@@ -48,11 +48,6 @@ class AuthController extends Controller
             ], 403);
         }
 
-        /*
-         * Opcional:
-         * borrar tokens anteriores para que solo
-         * exista una sesión administrativa.
-         */
         $user->tokens()->delete();
 
         $token = $user

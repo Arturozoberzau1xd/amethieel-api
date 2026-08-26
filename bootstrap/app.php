@@ -14,10 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
 
-        $middleware->statefulApi();
-
         // IMPORTANTE:
-        // Laravel no intentará buscar route('login')
+        // Ya NO usamos autenticación SPA por cookies.
+        // Usamos Bearer Token con Sanctum.
+
         $middleware->redirectGuestsTo(null);
 
         $middleware->alias([

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| CATÁLOGO PÚBLICO
+| PRODUCTOS PÚBLICOS
 |--------------------------------------------------------------------------
 */
 
@@ -25,15 +25,14 @@ Route::get('/products/{product}', [
 
 /*
 |--------------------------------------------------------------------------
-| LOGIN ADMIN
+| LOGIN
 |--------------------------------------------------------------------------
 */
 
 Route::post('/admin/login', [
     AuthController::class,
     'login',
-])
-    ->middleware('throttle:5,1');
+])->middleware('throttle:5,1');
 
 
 /*
@@ -49,9 +48,7 @@ Route::middleware([
     ->prefix('admin')
     ->group(function () {
 
-        Route::get('/me', function (
-            Request $request
-        ) {
+        Route::get('/me', function (Request $request) {
             return response()->json([
                 'user' => $request->user(),
             ]);
