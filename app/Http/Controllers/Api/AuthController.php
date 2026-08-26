@@ -3,9 +3,10 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -22,42 +23,67 @@ class AuthController extends Controller
             ],
         ]);
 
-        if (!Auth::attempt($credentials)) {
+        $user = User::where(
+            'email',
+            $credentials['email']
+        )->first();
+
+        if (
+            !$user ||
+            !Hash::check(
+                $credentials['password'],
+                $user->password
+            )
+        ) {
             return response()->json([
-                'message' => 'Correo o contraseña incorrectos.',
+                'message' =>
+                    'Correo o contraseña incorrectos.',
             ], 422);
         }
 
-        $request->session()->regenerate();
-
-        $user = $request->user();
-
         if ($user->role !== 'super_admin') {
-            Auth::logout();
-
-            $request->session()->invalidate();
-            $request->session()->regenerateToken();
-
             return response()->json([
-                'message' => 'No tienes permisos de administrador.',
+                'message' =>
+                    'No tienes permisos de administrador.',
             ], 403);
         }
 
+        /*
+         * Opcional:
+         * borrar tokens anteriores para que solo
+         * exista una sesión administrativa.
+         */
+        $user->tokens()->delete();
+
+        $token = $user
+            ->createToken('amethieel-admin')
+            ->plainTextToken;
+
         return response()->json([
-            'message' => 'Sesión iniciada correctamente.',
-            'user' => $user,
+            'message' =>
+                'Sesión iniciada correctamente.',
+
+            'token' => $token,
+
+            'user' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role,
+            ],
         ]);
     }
 
     public function logout(Request $request): JsonResponse
     {
-        Auth::guard('web')->logout();
-
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
+        $request
+            ->user()
+            ->currentAccessToken()
+            ?->delete();
 
         return response()->json([
-            'message' => 'Sesión cerrada correctamente.',
+            'message' =>
+                'Sesión cerrada correctamente.',
         ]);
     }
 }
