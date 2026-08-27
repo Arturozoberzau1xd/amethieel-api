@@ -29,7 +29,7 @@ return [
     ],
 
     'cloudinary' => [
-    'url' => env('cloudinary://427817582171849:0NBRsVFrxdvSwr9Pdu3pL96p1Fc@k2qxsuft'),
+    'url' => env('CLOUDINARY_URL=cloudinary://427817582171849:0NBRsVFrxdvSwr9Pdu3pL96p1Fc@k2qxsuft'),
     ],
 
     'slack' => [
