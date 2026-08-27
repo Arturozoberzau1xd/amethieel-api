@@ -29,10 +29,10 @@ return [
     ],
 
     'cloudinary' => [
-    'cloud_name' => env('k2qxsuft'),
-    'api_key' => env('427817582171849'),
-    'api_secret' => env('0NBRsVFrxdvSwr9Pdu3pL96p1Fc'),
-],
+        'cloud_name' => env('CLOUDINARY_CLOUD_NAME'),
+        'api_key' => env('CLOUDINARY_API_KEY'),
+        'api_secret' => env('CLOUDINARY_API_SECRET'),
+    ],
 
     'slack' => [
         'notifications' => [
