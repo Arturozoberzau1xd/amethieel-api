@@ -10,15 +10,17 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'code',
-        'name',
-        'category',
-        'price',
-        'stock',
-        'image',
-        'description',
-        'active',
-    ];
+    'code',
+    'name',
+    'category',
+    'price',
+    'stock',
+    'image',
+    'image_url',
+    'image_public_id',
+    'description',
+    'active',
+];
 
     protected function casts(): array
     {
