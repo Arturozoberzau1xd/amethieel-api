@@ -298,21 +298,39 @@ class ProductController extends Controller
     /**
      * Crear instancia de Cloudinary.
      */
-    private function cloudinary(): Cloudinary
-    {
-        $cloudinaryUrl =
-            config('services.cloudinary.url');
+   private function cloudinary(): Cloudinary
+{
+    $cloudName =
+        config('services.cloudinary.cloud_name');
 
-        if (!$cloudinaryUrl) {
-            throw new RuntimeException(
-                'CLOUDINARY_URL no está configurado.'
-            );
-        }
+    $apiKey =
+        config('services.cloudinary.api_key');
 
-        return new Cloudinary(
-            $cloudinaryUrl
+    $apiSecret =
+        config('services.cloudinary.api_secret');
+
+    if (
+        !$cloudName ||
+        !$apiKey ||
+        !$apiSecret
+    ) {
+        throw new RuntimeException(
+            'Las credenciales de Cloudinary no están configuradas.'
         );
     }
+
+    return new Cloudinary([
+        'cloud' => [
+            'cloud_name' => $cloudName,
+            'api_key' => $apiKey,
+            'api_secret' => $apiSecret,
+        ],
+
+        'url' => [
+            'secure' => true,
+        ],
+    ]);
+}
 
     /**
      * Compatibilidad con imágenes antiguas.
