@@ -84,3 +84,35 @@ Route::middleware([
             'destroy',
         ]);
     });
+
+    Route::get('/debug-cloudinary', function () {
+    return response()->json([
+        'environment' => [
+            'cloud_name' =>
+                !empty(getenv('CLOUDINARY_CLOUD_NAME')),
+
+            'api_key' =>
+                !empty(getenv('CLOUDINARY_API_KEY')),
+
+            'api_secret' =>
+                !empty(getenv('CLOUDINARY_API_SECRET')),
+        ],
+
+        'laravel_config' => [
+            'cloud_name' =>
+                !empty(config(
+                    'services.cloudinary.cloud_name'
+                )),
+
+            'api_key' =>
+                !empty(config(
+                    'services.cloudinary.api_key'
+                )),
+
+            'api_secret' =>
+                !empty(config(
+                    'services.cloudinary.api_secret'
+                )),
+        ],
+    ]);
+});
